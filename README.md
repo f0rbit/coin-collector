@@ -19,6 +19,11 @@ bun install
 | `bun test` | Headless plugin + replay tests |
 | `bun run typecheck` | tsc --noEmit |
 | `bun run record:win` | Re-record `replays/win.replay.json` |
+| `bun run gate` | Typecheck, tests, production build |
+
+## Shipping
+
+Changes reach `main` through a PR: push the branch, run `ci signoff` (runs `bun run gate` and posts the `signoff` status), then `ship <pr#> --deploy --deploy-workflow pages.yml`. Sign off again after every push. There is no PR or nightly CI; merging to `main` builds and deploys to GitHub Pages without re-testing.
 
 ## Layout
 
